@@ -1,0 +1,1044 @@
+/* ==========================================================================
+   CJN Alumni Operations Manual — Print-Ready Landscape A4 Stylesheet
+   Version 4.0 (landscape) · October 2026
+   ========================================================================== */
+
+:root {
+  --navy: #17327a;
+  --navy-dark: #0f2357;
+  --blue: #1b75bc;
+  --crimson: #e11d48;
+  --crimson-bg: #fff1f2;
+  --crimson-border: #fda4af;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --green-border: #6ee7b7;
+  --ice: #f1f5fb;
+  --ice-border: #dbe5f3;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --white: #ffffff;
+
+  --page-w: 297mm;
+  --page-h: 210mm;
+  --pad-x: 16mm;
+  --pad-top: 10mm;
+  --pad-bot: 9mm;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #e5e9f0;
+  color: var(--slate-700);
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* On-screen preview spacing */
+@media screen {
+  body {
+    padding: 16px 0 40px;
+  }
+  .page {
+    margin: 0 auto 22px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+  }
+}
+
+/* Exact A4 Landscape Page Frame */
+.page {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--white);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bot);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.page:last-of-type {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* ==========================================================================
+   Running Header & Footer (identical on all inner pages 2–26)
+   ========================================================================== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 3.2mm;
+  border-bottom: 1.5pt solid var(--navy);
+  margin-bottom: 5.5mm;
+  flex-shrink: 0;
+}
+
+.page-header img.header-logo {
+  height: 7.4mm;
+  width: auto;
+  display: block;
+}
+
+.page-header .header-title {
+  font-size: 7.8pt;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.page-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2.6mm;
+  border-top: 0.6pt solid var(--slate-200);
+  margin-top: 4mm;
+  font-size: 7.3pt;
+  color: var(--slate-500);
+  flex-shrink: 0;
+}
+
+.page-footer .footer-left strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.page-footer .footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-footer .footer-sep {
+  color: var(--slate-300);
+}
+
+.page-footer .page-num {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Cover Page (Page 1)
+   ========================================================================== */
+.page--cover {
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--white);
+}
+
+.cover-accent-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6mm;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 70%, var(--crimson) 100%);
+}
+
+.cover-accent-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3mm;
+  background: var(--navy);
+}
+
+.cover-inner {
+  max-width: 255mm;
+  padding: 12mm 12mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cover-logo {
+  height: 22mm;
+  width: auto;
+  margin-bottom: 9mm;
+}
+
+.cover-eyebrow {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 4.5mm;
+}
+
+.cover-title {
+  font-size: 32pt;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--navy);
+  margin-bottom: 4mm;
+  white-space: nowrap;
+}
+
+.cover-subtitle {
+  font-size: 14.5pt;
+  font-weight: 600;
+  color: var(--slate-900);
+  margin-bottom: 11mm;
+}
+
+.cover-audience {
+  background: var(--ice);
+  border: 1px solid var(--ice-border);
+  border-radius: var(--radius-lg);
+  padding: 8mm 14mm;
+  width: 100%;
+  max-width: 215mm;
+  margin-bottom: 11mm;
+}
+
+.cover-audience-label {
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  margin-bottom: 2.8mm;
+}
+
+.cover-audience-text {
+  font-size: 14.2pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2.5mm;
+  white-space: nowrap;
+}
+
+.cover-tagline {
+  font-size: 10.2pt;
+  font-weight: 500;
+  color: var(--slate-600);
+  letter-spacing: 0.03em;
+}
+
+.cover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  font-size: 10pt;
+  color: var(--slate-600);
+}
+
+.cover-meta strong {
+  color: var(--slate-900);
+  font-weight: 700;
+}
+
+.cover-meta .cover-version {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Part 2 Divider Page (Page 12)
+   ========================================================================== */
+.page--divider .divider-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10mm 8mm 12mm;
+  position: relative;
+}
+
+.divider-badge {
+  display: inline-block;
+  width: fit-content;
+  background: var(--crimson);
+  color: var(--white);
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 1.6mm 4mm;
+  border-radius: 999px;
+  margin-bottom: 6mm;
+}
+
+.divider-title {
+  font-size: 38pt;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin-bottom: 6mm;
+}
+
+.divider-whatfor {
+  background: var(--ice);
+  border: 1px solid var(--ice-border);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius-md);
+  padding: 5.5mm 7mm;
+  font-size: 11.2pt;
+  color: var(--slate-700);
+  max-width: 215mm;
+  margin-bottom: 10mm;
+}
+
+.divider-whatfor strong {
+  color: var(--navy);
+}
+
+.divider-map-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3.5mm;
+  max-width: 250mm;
+}
+
+.divider-pill {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 3.2mm 3.5mm;
+}
+
+.divider-pill.pill-gs { border-top-color: var(--navy); }
+.divider-pill.pill-you { border-top-color: var(--blue); }
+.divider-pill.pill-conn { border-top-color: var(--green); }
+.divider-pill.pill-give { border-top-color: #d97706; }
+.divider-pill.pill-sys { border-top-color: var(--slate-500); }
+.divider-pill.pill-end { border-top-color: var(--crimson); }
+
+.divider-pill-label {
+  font-size: 6.7pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 1mm;
+}
+
+.divider-pill-title {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.8mm;
+}
+
+.divider-pill-pages {
+  font-size: 7.5pt;
+  color: var(--slate-500);
+}
+
+/* ==========================================================================
+   Section Template Components
+   ========================================================================== */
+.eyebrow {
+  font-size: 7.8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 1.5mm;
+}
+
+.section-title {
+  font-size: 20.5pt;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-bottom: 3.2mm;
+}
+
+.section-title .menu-path-inline {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--slate-600);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.section-title--sm {
+  font-size: 15.5pt;
+  margin-bottom: 2mm;
+}
+
+.what-for {
+  background: var(--ice);
+  border: 1px solid var(--ice-border);
+  border-radius: var(--radius-md);
+  padding: 2.7mm 4.5mm;
+  font-size: 9.7pt;
+  color: var(--slate-700);
+  margin-bottom: 3.8mm;
+}
+
+.what-for strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.intro {
+  font-size: 9.7pt;
+  color: var(--slate-700);
+  line-height: 1.5;
+  margin-bottom: 3.8mm;
+}
+
+.intro strong {
+  color: var(--slate-900);
+}
+
+.sub-heading {
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 2.5mm 0 2mm;
+}
+
+/* Confirm tag */
+.tag-confirm {
+  display: inline-block;
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #9a3412;
+  background: #ffedd5;
+  border: 1px solid #fdba74;
+  border-radius: 4px;
+  padding: 0.3mm 1.8mm;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+.tag-readonly {
+  display: inline-block;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: #e0e7ff;
+  border-radius: 4px;
+  padding: 0.4mm 1.8mm;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* Cross-reference chip */
+.xref {
+  color: var(--blue);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Numbered Steps (Navy Circles)
+   ========================================================================== */
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  margin: 1.5mm 0 3.5mm;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.8mm;
+  font-size: 9.5pt;
+  line-height: 1.44;
+  color: var(--slate-700);
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 5.8mm;
+  height: 5.8mm;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 8.2pt;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.3mm;
+}
+
+.steps li strong {
+  color: var(--slate-900);
+}
+
+/* Action Bullet List (used in A2) */
+.action-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+  margin: 1.5mm 0 3.5mm;
+}
+
+.action-list li {
+  position: relative;
+  padding-left: 4mm;
+  font-size: 9.2pt;
+  line-height: 1.42;
+}
+
+.action-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2mm;
+  width: 1.8mm;
+  height: 1.8mm;
+  border-radius: 50%;
+  background: var(--navy);
+}
+
+.action-list li strong {
+  color: var(--slate-900);
+}
+
+/* ==========================================================================
+   Callouts (Tip & Note)
+   ========================================================================== */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 2.8mm 4.2mm;
+  font-size: 9pt;
+  line-height: 1.45;
+  margin-top: auto;
+}
+
+.callout--inline {
+  margin-top: 2.5mm;
+  margin-bottom: 0;
+}
+
+.callout--tip {
+  background: var(--green-bg);
+  border-left: 3.5px solid var(--green);
+  color: #064e3b;
+}
+
+.callout--tip .callout-label {
+  color: var(--green);
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.callout--tip strong {
+  color: #065f46;
+}
+
+.callout--note {
+  background: var(--crimson-bg);
+  border-left: 3.5px solid var(--crimson);
+  color: #4c0519;
+}
+
+.callout--note .callout-label {
+  color: var(--crimson);
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.callout--note strong {
+  color: #9f1239;
+}
+
+/* ==========================================================================
+   Tables (light horizontal dividers, bold first column, no heavy borders)
+   ========================================================================== */
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5mm 0 3mm;
+  font-size: 9.5pt;
+}
+
+.clean-table th {
+  text-align: left;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  padding: 2.2mm 3mm;
+  border-bottom: 1.2pt solid var(--navy);
+}
+
+.clean-table td {
+  padding: 3.3mm 3mm;
+  border-bottom: 0.7pt solid var(--slate-200);
+  vertical-align: top;
+  color: var(--slate-700);
+}
+
+.clean-table td:first-child {
+  font-weight: 700;
+  color: var(--slate-900);
+  white-space: nowrap;
+}
+
+.clean-table.compact td {
+  padding: 2.3mm 3mm;
+}
+
+.clean-table tr:last-child td {
+  border-bottom: 0.7pt solid var(--slate-200);
+}
+
+.col-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2mm 4mm;
+  background: #f8fafc;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 2.8mm 3.5mm;
+  margin: 1.5mm 0 3mm;
+  font-size: 8.6pt;
+}
+
+.col-specs div strong {
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Two-Column Page Layouts (Screenshot + Instructions)
+   ========================================================================== */
+.split-grid {
+  display: grid;
+  grid-template-columns: 94mm 1fr;
+  gap: 7mm;
+  align-items: start;
+  flex: 1;
+  min-height: 0;
+}
+
+.split-grid--wide-left {
+  grid-template-columns: 102mm 1fr;
+}
+
+.split-grid--even {
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+.split-left {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.split-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+/* Centered Screenshot Frame */
+.shot-figure {
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--ice-border);
+  border-radius: var(--radius-md);
+  padding: 2.2mm;
+  box-shadow: 0 5px 18px rgba(23, 50, 122, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shot-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 118mm;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.shot-figure--tall img {
+  max-height: 124mm;
+}
+
+.shot-figure--center {
+  width: 60%;
+  margin: 1mm auto 0;
+}
+
+.shot-figure--center-wide {
+  width: 56%;
+  margin: 0.5mm auto 0;
+}
+
+.shot-figure--center-wide img {
+  max-height: 98mm;
+}
+
+.shot-figure--center img {
+  max-height: 100mm;
+}
+
+.shot-caption {
+  width: 100%;
+  font-size: 8pt;
+  font-style: italic;
+  color: var(--slate-500);
+  text-align: left;
+  padding: 2mm 1.2mm 0.4mm;
+  line-height: 1.38;
+}
+
+.shot-caption strong {
+  color: var(--slate-700);
+}
+
+/* Status Pill Flow */
+.status-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+  margin: 1.8mm 0 3mm;
+}
+
+.status-pill {
+  font-size: 7.5pt;
+  font-weight: 700;
+  padding: 0.9mm 2.6mm;
+  border-radius: 999px;
+  background: var(--ice);
+  color: var(--navy);
+  border: 1px solid var(--ice-border);
+}
+
+.status-pill--pending { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+.status-pill--active { background: #dcfce7; color: #166534; border-color: #86efac; }
+.status-pill--blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.status-pill--closed { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+.status-arrow {
+  font-size: 8.5pt;
+  color: var(--slate-400, #94a3b8);
+  font-weight: 700;
+}
+
+/* Filter chip list */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8mm;
+  margin: 2mm 0 3mm;
+}
+
+.chip {
+  font-size: 7.9pt;
+  font-weight: 600;
+  background: #f8fafc;
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+  border-radius: 999px;
+  padding: 0.9mm 2.8mm;
+}
+
+/* Tier badges */
+.tier-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 1.8mm 0 3.2mm;
+}
+
+.tier-badge {
+  font-size: 8pt;
+  font-weight: 700;
+  padding: 1.2mm 3mm;
+  border-radius: 6px;
+}
+
+.tier-bronze { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.tier-silver { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.tier-gold   { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; }
+
+/* ==========================================================================
+   Contents Page (Page 2)
+   ========================================================================== */
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14mm;
+  margin-top: 2mm;
+}
+
+.toc-group-label {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  padding-bottom: 1.4mm;
+  border-bottom: 1.2pt solid var(--slate-200);
+  margin-bottom: 1.5mm;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.05mm 0;
+  border-bottom: 0.5pt dotted var(--slate-200);
+  font-size: 9pt;
+  line-height: 1.3;
+  color: var(--slate-700);
+}
+
+.toc-list li .toc-title {
+  color: var(--slate-900);
+  font-weight: 500;
+}
+
+.toc-list li .toc-code {
+  font-weight: 700;
+  color: var(--navy);
+  margin-right: 4px;
+}
+
+.toc-list li .toc-page {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 9.2pt;
+  padding-left: 6px;
+}
+
+.toc-subnote {
+  margin-top: 5mm;
+  background: var(--ice);
+  border: 1px solid var(--ice-border);
+  border-radius: var(--radius-md);
+  padding: 3.5mm 5mm;
+  font-size: 8.9pt;
+  color: var(--slate-600);
+}
+
+.toc-subnote strong {
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Workflow Page (§15 — Page 25)
+   ========================================================================== */
+.journey-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4.5mm;
+  margin-top: 10mm;
+  margin-bottom: 10mm;
+  position: relative;
+}
+
+.journey-card {
+  background: var(--white);
+  border: 1px solid var(--ice-border);
+  border-top: 4px solid var(--navy);
+  border-radius: var(--radius-md);
+  padding: 6mm 4.5mm 5mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(23, 50, 122, 0.06);
+}
+
+.journey-card:nth-child(2) { border-top-color: var(--blue); }
+.journey-card:nth-child(3) { border-top-color: #0284c7; }
+.journey-card:nth-child(4) { border-top-color: var(--green); }
+.journey-card:nth-child(5) { border-top-color: #d97706; }
+
+.journey-num {
+  width: 9mm;
+  height: 9mm;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 11pt;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4mm;
+}
+
+.journey-card:nth-child(2) .journey-num { background: var(--blue); }
+.journey-card:nth-child(3) .journey-num { background: #0284c7; }
+.journey-card:nth-child(4) .journey-num { background: var(--green); }
+.journey-card:nth-child(5) .journey-num { background: #d97706; }
+
+.journey-title {
+  font-size: 12.5pt;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 2.5mm;
+}
+
+.journey-desc {
+  font-size: 9.2pt;
+  color: var(--slate-600);
+  line-height: 1.48;
+  margin-bottom: 3.5mm;
+  flex: 1;
+}
+
+.journey-ref {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--ice);
+  border-radius: 4px;
+  padding: 1mm 2.2mm;
+  width: fit-content;
+}
+
+/* ==========================================================================
+   Support Page (§16 — Page 26)
+   ========================================================================== */
+.support-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 8mm;
+  margin-top: 4mm;
+  align-items: start;
+}
+
+.support-card {
+  background: var(--ice);
+  border: 1px solid var(--ice-border);
+  border-radius: var(--radius-lg);
+  padding: 6mm 7mm;
+}
+
+.support-card h3 {
+  font-size: 11pt;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 2.5mm;
+}
+
+.support-card p {
+  font-size: 9.2pt;
+  color: var(--slate-600);
+  line-height: 1.5;
+  margin-bottom: 2.5mm;
+}
+
+.support-meta-list {
+  list-style: none;
+  border-top: 0.7pt solid var(--ice-border);
+  padding-top: 2.5mm;
+  font-size: 8.6pt;
+  color: var(--slate-600);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.support-meta-list strong {
+  color: var(--navy);
+}
+
+.help-banner {
+  background: var(--green-bg);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 4mm 5mm;
+  margin-top: 6mm;
+  font-size: 10pt;
+  color: #064e3b;
+}
+
+.help-banner strong {
+  color: var(--green);
+  margin-right: 4px;
+}
+
+/* Small utility helpers */
+.mt-1 { margin-top: 1.5mm; }
+.mt-2 { margin-top: 3mm; }
+.mt-3 { margin-top: 4.5mm; }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 1.5mm; }
+.mb-2 { margin-bottom: 3mm; }
+.compact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  font-size: 8.8pt;
+  color: var(--slate-700);
+  margin: 1mm 0 2.5mm;
+}
+.compact-list li strong { color: var(--slate-900); }
+.mini-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4mm 3mm;
+  font-size: 8.4pt;
+  background: #f8fafc;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 2.6mm 3.2mm;
+  margin: 1.5mm 0 3mm;
+}
